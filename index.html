@@ -8,148 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@400;600&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root {
-  --cream: #F3EBDD;
-  --paper: #FAF5EC;
-  --tin-1: #CFCABF;
-  --tin-2: #B7B1A4;
-  --red: #A93B28;
-  --red-dark: #862C1D;
-  --mustard: #D9A441;
-  --navy: #22313F;
-  --ink: #241F1C;
-  --ink-2: #4A423C;
-  --board: #1E1C1B;
-  --rule: #D8CCB8;
-  --sign: "Alfa Slab One", "Dela Gothic One", serif;
-  --label: "Oswald", "Zen Kaku Gothic New", sans-serif;
-  --jp-display: "Dela Gothic One", "Hiragino Kaku Gothic ProN", sans-serif;
-  --jp: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-}
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--jp); font-size: 16px; line-height: 1.85; font-feature-settings: "palt" 1; }
-a { color: var(--red); }
-a:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
-.tbd { display: inline-block; padding: 0 .5em; border: 1px dashed var(--red); background: #FFF4EE; color: var(--red-dark); font-size: .82em; font-weight: 700; border-radius: 3px; line-height: 1.7; }
-
-.sample-bar { background: var(--ink); color: #FFFFFF; font-size: 12.5px; line-height: 1.7; text-align: center; padding: 8px 16px; }
-
-/* ヘッダー */
-.top { background: var(--navy); color: var(--cream); }
-.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; max-width: 1080px; margin: 0 auto; }
-.top-logo { font-family: var(--sign); font-size: 18px; letter-spacing: .04em; color: var(--cream); text-decoration: none; }
-.top nav { display: flex; gap: 4px 18px; flex-wrap: wrap; font-family: var(--label); font-size: 14px; letter-spacing: .12em; }
-.top nav a { color: var(--cream); text-decoration: none; padding: 6px 0; }
-.top nav a:hover { color: var(--mustard); }
-.top-logo { white-space: nowrap; }
-@media (max-width: 520px) {
-  .top .wrap { padding: 10px 16px; }
-  .top-logo { font-size: 15px; }
-  .top nav { gap: 0 12px; font-size: 12.5px; letter-spacing: .08em; flex-wrap: nowrap; }
-}
-
-/* トタンの壁のヒーロー */
-.hero {
-  position: relative; padding: 56px 20px 72px;
-  background:
-    linear-gradient(180deg, rgba(255,255,255,.18), rgba(0,0,0,.08)),
-    repeating-linear-gradient(90deg, var(--tin-1) 0 10px, #DCD7CC 10px 13px, var(--tin-2) 13px 24px, #C4BEB1 24px 28px);
-  border-bottom: 6px solid var(--red);
-}
-.hero-inner { max-width: 1080px; margin: 0 auto; display: grid; gap: 36px; align-items: center; }
-@media (min-width: 880px) { .hero-inner { grid-template-columns: 1.15fr 1fr; } }
-
-.sign {
-  background: var(--cream); border: 6px solid var(--ink); border-radius: 10px;
-  padding: 28px 24px 24px; text-align: center; box-shadow: 8px 8px 0 rgba(36,31,28,.85);
-  position: relative;
-}
-.sign::before, .sign::after { content: ""; position: absolute; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: #8E877B; box-shadow: inset 1px 1px 0 rgba(255,255,255,.5); }
-.sign::before { left: 12px; } .sign::after { right: 12px; }
-.sign-kicker { margin: 0; font-family: var(--label); font-size: 15px; letter-spacing: .3em; color: var(--red); }
-.sign-name { margin: 6px 0 4px; font-family: var(--sign); font-weight: 400; font-size: clamp(44px, 9vw, 78px); line-height: .95; color: var(--ink); letter-spacing: .01em; }
-.sign-name span { display: block; color: var(--red); }
-.sign-sub { margin: 14px 0 0; font-size: 15px; font-weight: 700; color: var(--ink-2); }
-.sign-stripe { height: 10px; margin: 18px -24px 0; background: repeating-linear-gradient(90deg, var(--red) 0 24px, var(--cream) 24px 48px, var(--navy) 48px 72px, var(--cream) 72px 96px); }
-
-/* レターボード */
-.board {
-  background: var(--board); border: 10px solid #6B4A30; border-radius: 6px;
-  padding: 22px 18px 18px; color: #F4F1EA; text-align: center;
-  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 2px, transparent 2px 22px);
-  box-shadow: 0 10px 24px rgba(0,0,0,.25);
-}
-.board-row { font-family: var(--label); font-weight: 600; letter-spacing: .18em; line-height: 1.5; text-transform: uppercase; }
-.board-row.l { font-size: clamp(26px, 5vw, 36px); }
-.board-row.m { font-size: clamp(18px, 3.4vw, 22px); color: #FFFFFF; }
-.board-row.s { font-size: 15px; color: var(--mustard); }
-.board-jp { margin: 14px 0 0; padding-top: 12px; border-top: 1px dashed rgba(255,255,255,.3); font-size: 14.5px; line-height: 1.8; color: #E9E4DA; letter-spacing: .02em; }
-
-/* セクション共通 */
-.section { padding: 76px 20px; }
-.section.cream { background: var(--cream); }
-.wrap-in { max-width: 1000px; margin: 0 auto; }
-.head { margin-bottom: 36px; text-align: center; }
-.head-en { margin: 0; font-family: var(--sign); font-size: clamp(30px, 6vw, 44px); color: var(--red); line-height: 1.1; letter-spacing: .02em; }
-.head-jp { margin: 8px 0 0; font-family: var(--jp-display); font-weight: 400; font-size: clamp(18px, 3.4vw, 22px); color: var(--ink); letter-spacing: .08em; }
-
-.photo-slot { display: flex; align-items: center; justify-content: center; text-align: center; background: repeating-linear-gradient(135deg, #E9DFCD 0 14px, #E2D6C1 14px 28px); color: #7A6A55; font-size: 13.5px; line-height: 1.6; padding: 16px; border: 2px dashed #C2AE90; }
-
-/* お店のこと */
-.about { display: grid; gap: 32px; align-items: center; }
-@media (min-width: 800px) { .about { grid-template-columns: 1fr 1.1fr; gap: 48px; } }
-.about .photo-slot { aspect-ratio: 4 / 3; }
-.about p { margin: 0 0 1em; text-wrap: pretty; }
-.about .lead { font-family: var(--jp-display); font-size: clamp(20px, 3.6vw, 26px); line-height: 1.7; letter-spacing: .04em; color: var(--ink); }
-
-/* メニュー */
-.menu { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
-.item { background: #FFFFFF; border: 3px solid var(--ink); display: flex; flex-direction: column; }
-.item .photo-slot { aspect-ratio: 4 / 3; border: 0; border-bottom: 3px solid var(--ink); }
-.item-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex-grow: 1; }
-.item-tag { align-self: flex-start; font-family: var(--label); font-size: 12px; letter-spacing: .2em; background: var(--mustard); color: var(--ink); padding: 1px 10px; }
-.item h3 { margin: 0; font-family: var(--jp-display); font-weight: 400; font-size: 20px; letter-spacing: .04em; line-height: 1.5; line-break: strict; text-wrap: balance; }
-.item p { margin: 0; font-size: 14.5px; color: var(--ink-2); flex-grow: 1; }
-.price { font-family: var(--label); font-weight: 600; font-size: 22px; color: var(--red); letter-spacing: .04em; }
-.nb { display: inline-block; }
-.set { font-family: var(--label); font-size: 14.5px; letter-spacing: .04em; color: var(--ink-2); }
-.menu-note { margin: 22px 0 0; text-align: center; font-size: 14px; color: var(--ink-2); }
-
-/* 新店舗 */
-.newstore { background: var(--navy); color: var(--cream); }
-.newstore .head-en { color: var(--mustard); }
-.newstore .head-jp { color: var(--cream); }
-.ns-grid { display: grid; gap: 32px; align-items: center; }
-@media (min-width: 800px) { .ns-grid { grid-template-columns: 1fr 1fr; gap: 48px; } }
-.ns-badge { display: inline-block; font-family: var(--sign); font-size: clamp(26px, 5vw, 38px); color: var(--ink); background: var(--mustard); padding: 6px 18px 4px; transform: rotate(-3deg); box-shadow: 5px 5px 0 rgba(0,0,0,.35); }
-.ns-grid p { margin: 18px 0 0; font-size: 16px; text-wrap: pretty; }
-.ns-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
-.ns-list li { padding: 12px 16px; border: 1px solid rgba(243,235,221,.35); font-size: 15px; }
-.ns-list strong { color: var(--mustard); font-family: var(--label); letter-spacing: .1em; margin-right: 8px; }
-.newstore .photo-slot { aspect-ratio: 4 / 3; background: repeating-linear-gradient(135deg, #2E4052 0 14px, #34485C 14px 28px); color: #C9D2DB; border-color: #4D6276; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 26px; font-family: var(--label); font-weight: 600; font-size: 16px; letter-spacing: .12em; text-decoration: none; border: 3px solid var(--ink); }
-.btn-ig { margin-top: 24px; background: var(--cream); color: var(--ink); border-color: var(--cream); }
-.btn-ig:hover { background: var(--mustard); border-color: var(--mustard); color: var(--ink); }
-
-/* 店舗情報 */
-.info { display: grid; gap: 28px; }
-@media (min-width: 800px) { .info { grid-template-columns: 1.1fr 1fr; } }
-.info table { width: 100%; border-collapse: collapse; background: #FFFFFF; border: 3px solid var(--ink); font-size: 15px; }
-.info th, .info td { padding: 14px 16px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; line-height: 1.7; }
-.info tr:last-child th, .info tr:last-child td { border-bottom: 0; }
-.info th { width: 6.5em; font-family: var(--jp-display); font-weight: 400; color: var(--red); white-space: nowrap; }
-.map { display: flex; flex-direction: column; gap: 14px; }
-.map .photo-slot { aspect-ratio: 4 / 3; }
-.btn-map { background: var(--red); color: #FFFFFF; border-color: var(--red); align-self: flex-start; }
-.btn-map:hover { background: var(--red-dark); border-color: var(--red-dark); color: #FFFFFF; }
-
-.foot { background: var(--ink); color: var(--cream); text-align: center; padding: 40px 20px 46px; }
-.foot-logo { font-family: var(--sign); font-size: 26px; margin: 0; }
-.foot p { margin: 8px 0 0; font-size: 13px; color: #CFC6B8; }
-.foot a { color: var(--mustard); }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -249,7 +108,7 @@ a:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
       <div class="ns-grid">
         <div>
           <span class="ns-badge">COMING SPRING 2027</span>
-          <h2 class="head-jp" id="new-title" style="text-align:left; margin-top:28px;">来春、隣に新しいお店がオープンします。</h2>
+          <h2 class="head-jp" id="new-title">来春、隣に新しいお店がオープンします。</h2>
           <p>今のお店のすぐ隣に、店内で食べられるお店をつくっています。</p>
           <ul class="ns-list">
             <li><strong>EAT IN</strong>店内でお召し上がりいただけます</li>
