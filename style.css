@@ -28,14 +28,18 @@ a:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
 /* ヘッダー */
 .top { background: var(--navy); color: var(--cream); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; max-width: 1080px; margin: 0 auto; }
-.top-logo { font-family: var(--sign); font-size: 18px; letter-spacing: .04em; color: var(--cream); text-decoration: none; }
+.top-logo { display: flex; align-items: center; gap: 8px; flex-shrink: 0; text-decoration: none; }
+.top-logo img { display: block; }
+.top-logo-character { height: 44px; width: auto; }
+/* ロゴ画像は上下に透明な余白が多いので、文字の帯だけを切り出して表示 */
+.top-logo-text { height: 26px; width: auto; aspect-ratio: 2169 / 300; object-fit: cover; }
 .top nav { display: flex; gap: 4px 18px; flex-wrap: wrap; font-family: var(--label); font-size: 14px; letter-spacing: .12em; }
 .top nav a { color: var(--cream); text-decoration: none; padding: 6px 0; }
 .top nav a:hover { color: var(--mustard); }
-.top-logo { white-space: nowrap; }
 @media (max-width: 520px) {
   .top .wrap { padding: 10px 16px; }
-  .top-logo { font-size: 15px; }
+  .top-logo-character { height: 36px; }
+  .top-logo-text { height: 18px; }
   .top nav { gap: 0 12px; font-size: 12.5px; letter-spacing: .08em; flex-wrap: nowrap; }
 }
 
