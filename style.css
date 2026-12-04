@@ -54,18 +54,9 @@ a:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
 .hero-inner { max-width: 1080px; margin: 0 auto; display: grid; gap: 36px; align-items: center; }
 @media (min-width: 880px) { .hero-inner { grid-template-columns: 1.15fr 1fr; } }
 
-.sign {
-  background: var(--cream); border: 6px solid var(--ink); border-radius: 10px;
-  padding: 28px 24px 24px; text-align: center; box-shadow: 8px 8px 0 rgba(36,31,28,.85);
-  position: relative;
-}
-.sign::before, .sign::after { content: ""; position: absolute; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: #8E877B; box-shadow: inset 1px 1px 0 rgba(255,255,255,.5); }
-.sign::before { left: 12px; } .sign::after { right: 12px; }
-.sign-kicker { margin: 0; font-family: var(--label); font-size: 15px; letter-spacing: .3em; color: var(--red); }
-.sign-name { margin: 6px 0 4px; font-family: var(--sign); font-weight: 400; font-size: clamp(44px, 9vw, 78px); line-height: .95; color: var(--ink); letter-spacing: .01em; }
-.sign-name span { display: block; color: var(--red); }
-.sign-sub { margin: 14px 0 0; font-size: 15px; font-weight: 700; color: var(--ink-2); }
-.sign-stripe { height: 10px; margin: 18px -24px 0; background: repeating-linear-gradient(90deg, var(--red) 0 24px, var(--cream) 24px 48px, var(--navy) 48px 72px, var(--cream) 72px 96px); }
+.sign { text-align: center; }
+.sign-name { margin: 0; line-height: 0; }
+.sign-name img { display: block; width: 100%; height: auto; filter: drop-shadow(6px 6px 0 rgba(36,31,28,.85)); }
 
 /* レターボード */
 .board {
