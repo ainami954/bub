@@ -1,8 +1,6 @@
 :root {
   --cream: #F3EBDD;
   --paper: #FAF5EC;
-  --tin-1: #CFCABF;
-  --tin-2: #B7B1A4;
   --red: #A93B28;
   --red-dark: #862C1D;
   --mustard: #D9A441;
@@ -45,9 +43,8 @@ a:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
 /* トタンの壁のヒーロー */
 .hero {
   position: relative; padding: 56px 20px 72px;
-  background:
-    linear-gradient(180deg, rgba(255,255,255,.18), rgba(0,0,0,.08)),
-    repeating-linear-gradient(90deg, var(--tin-1) 0 10px, #DCD7CC 10px 13px, var(--tin-2) 13px 24px, #C4BEB1 24px 28px);
+  /* トタンの壁の写真。読み込み前や読み込めないときは近いグレーを表示 */
+  background: #C9CDD1 url("images/galvanized_iron_02_200kb.webp") center / cover no-repeat;
   border-bottom: 6px solid var(--red);
 }
 .hero-inner { max-width: 1080px; margin: 0 auto; display: grid; gap: 36px; align-items: center; }
