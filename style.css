@@ -9,7 +9,6 @@
   --navy: #22313F;
   --ink: #241F1C;
   --ink-2: #4A423C;
-  --board: #1E1C1B;
   --rule: #D8CCB8;
   --sign: "Alfa Slab One", "Dela Gothic One", serif;
   --label: "Oswald", "Zen Kaku Gothic New", sans-serif;
@@ -60,16 +59,19 @@ a:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
 
 /* レターボード */
 .board {
-  background: var(--board); border: 10px solid #6B4A30; border-radius: 6px;
-  padding: 22px 18px 18px; color: #F4F1EA; text-align: center;
-  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 2px, transparent 2px 22px);
-  box-shadow: 0 10px 24px rgba(0,0,0,.25);
+  /* レターボード画像を枠ごと使う。四隅と枠は太さを保ち、中の黒い面だけを伸ばす */
+  border: 28px solid transparent;
+  border-image: url("images/letter_board_transparent.webp") 172 fill / 28px stretch;
+  padding: 10px 8px 6px; color: #F4F1EA; text-align: center;
+  filter: drop-shadow(0 10px 14px rgba(0,0,0,.25));
 }
-.board-row { font-family: var(--label); font-weight: 600; letter-spacing: .18em; line-height: 1.5; text-transform: uppercase; }
+/* 文字を板に差したプラスチックの文字のように立体的に見せる（上の光・右下の厚み・板に落ちる影） */
+.board-row { font-family: var(--label); font-weight: 600; letter-spacing: .18em; line-height: 1.5; text-transform: uppercase;
+  text-shadow: 0 -1px 0 rgba(255,255,255,.35), 1px 1px 0 rgba(0,0,0,.6), 2px 2px 0 rgba(0,0,0,.45), 3px 4px 6px rgba(0,0,0,.65); }
 .board-row.l { font-size: clamp(26px, 5vw, 36px); }
 .board-row.m { font-size: clamp(18px, 3.4vw, 22px); color: #FFFFFF; }
 .board-row.s { font-size: 15px; color: var(--mustard); }
-.board-jp { margin: 14px 0 0; padding-top: 12px; border-top: 1px dashed rgba(255,255,255,.3); font-size: 14.5px; line-height: 1.8; color: #E9E4DA; letter-spacing: .02em; }
+.board-jp { margin: 14px 0 0; padding-top: 12px; border-top: 1px dashed rgba(255,255,255,.3); font-size: 14.5px; line-height: 1.8; color: #E9E4DA; letter-spacing: .02em; text-shadow: 1px 1px 0 rgba(0,0,0,.6), 2px 3px 4px rgba(0,0,0,.55); }
 
 /* セクション共通 */
 .section { padding: 76px 20px; }
