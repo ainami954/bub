@@ -91,6 +91,12 @@ a:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
 .menu { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
 .item { background: #FFFFFF; border: 3px solid var(--ink); display: flex; flex-direction: column; }
 .item .photo-slot { aspect-ratio: 4 / 3; border: 0; border-bottom: 3px solid var(--ink); }
+/* 写真はプレースホルダーと同じ 4:3 の枠に、はみ出す部分を切り取って収める */
+.item-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-bottom: 3px solid var(--ink); }
+/* 縦長の写真は上寄りを見せて、上のパンが切れすぎないようにする */
+.item-photo-upper { object-position: 50% 30%; }
+/* 細長い写真は、上のパンからベリーソース・チーズ・パテまでが入る位置を見せる */
+.item-photo-berry { object-position: 50% 40%; }
 .item-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex-grow: 1; }
 .item-tag { align-self: flex-start; font-family: var(--label); font-size: 12px; letter-spacing: .2em; background: var(--mustard); color: var(--ink); padding: 1px 10px; }
 .item h3 { margin: 0; font-family: var(--jp-display); font-weight: 400; font-size: 20px; letter-spacing: .04em; line-height: 1.5; line-break: strict; text-wrap: balance; }
