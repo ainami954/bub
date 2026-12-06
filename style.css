@@ -98,7 +98,8 @@ a:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
 /* 細長い写真は、上のパンからベリーソース・チーズ・パテまでが入る位置を見せる */
 .item-photo-berry { object-position: 50% 40%; }
 .item-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex-grow: 1; }
-.item-tag { align-self: flex-start; font-family: var(--label); font-size: 12px; letter-spacing: .2em; background: var(--mustard); color: var(--ink); padding: 1px 10px; }
+/* リボン画像は上下に透明な余白が多いので、リボン部分だけを切り出して表示 */
+.item-ribbon { align-self: flex-start; display: block; height: 28px; width: auto; aspect-ratio: 1254 / 280; object-fit: cover; }
 .item h3 { margin: 0; font-family: var(--jp-display); font-weight: 400; font-size: 20px; letter-spacing: .04em; line-height: 1.5; line-break: strict; text-wrap: balance; }
 .item p { margin: 0; font-size: 14.5px; color: var(--ink-2); flex-grow: 1; }
 .price { font-family: var(--label); font-weight: 600; font-size: 22px; color: var(--red); letter-spacing: .04em; }
