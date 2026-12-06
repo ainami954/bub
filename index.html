@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@400;600&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
 <body>
 
@@ -20,7 +21,12 @@
       <img class="top-logo-character" src="images/bub_character_transparent.webp" alt="">
       <img class="top-logo-text" src="images/bub_logo_gg.png" alt="BUILD UP BURGER">
     </a>
-    <nav aria-label="ページ内リンク">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く">
+      <span class="menu-toggle-bar"></span>
+      <span class="menu-toggle-bar"></span>
+      <span class="menu-toggle-bar"></span>
+    </button>
+    <nav id="site-nav" aria-label="ページ内リンク">
       <a href="#menu">MENU</a>
       <a href="#new">NEW STORE</a>
       <a href="#info">INFO</a>

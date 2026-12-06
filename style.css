@@ -23,21 +23,38 @@ a:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
 .sample-bar { background: var(--ink); color: #FFFFFF; font-size: 12.5px; line-height: 1.7; text-align: center; padding: 8px 16px; }
 
 /* ヘッダー */
-.top { background: var(--navy); color: var(--cream); }
+.top { position: relative; z-index: 10; background: var(--navy); color: var(--cream); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; max-width: 1080px; margin: 0 auto; }
-.top-logo { display: flex; align-items: center; gap: 8px; flex-shrink: 0; text-decoration: none; }
+.top-logo { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; }
 .top-logo img { display: block; }
-.top-logo-character { height: 44px; width: auto; }
+.top-logo-character { height: 64px; width: auto; flex-shrink: 0; }
 /* ロゴ画像は上下に透明な余白が多いので、文字の帯だけを切り出して表示 */
-.top-logo-text { height: 26px; width: auto; aspect-ratio: 2169 / 300; object-fit: cover; }
-.top nav { display: flex; gap: 4px 18px; flex-wrap: wrap; font-family: var(--label); font-size: 14px; letter-spacing: .12em; }
+.top-logo-text { height: 36px; width: auto; max-width: 100%; aspect-ratio: 2169 / 300; object-fit: cover; }
+.top nav { display: flex; gap: 4px 22px; flex-wrap: wrap; font-family: var(--label); font-size: 15px; letter-spacing: .12em; }
 .top nav a { color: var(--cream); text-decoration: none; padding: 6px 0; }
 .top nav a:hover { color: var(--mustard); }
-@media (max-width: 520px) {
+
+/* ハンバーガーメニューのボタン（スマートフォン幅だけ表示） */
+.menu-toggle { display: none; flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; position: relative; }
+.menu-toggle-bar { position: absolute; left: 10px; width: 24px; height: 2px; background: var(--cream); border-radius: 1px; transition: transform .25s, opacity .2s; }
+.menu-toggle-bar:nth-child(1) { top: 14px; }
+.menu-toggle-bar:nth-child(2) { top: 21px; }
+.menu-toggle-bar:nth-child(3) { top: 28px; }
+/* 開いているときは × に変える */
+.is-menu-open .menu-toggle-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.is-menu-open .menu-toggle-bar:nth-child(2) { opacity: 0; }
+.is-menu-open .menu-toggle-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.menu-toggle:focus-visible { outline: 2px solid var(--mustard); outline-offset: 2px; }
+
+@media (max-width: 767px) {
   .top .wrap { padding: 10px 16px; }
-  .top-logo-character { height: 36px; }
-  .top-logo-text { height: 18px; }
-  .top nav { gap: 0 12px; font-size: 12.5px; letter-spacing: .08em; flex-wrap: nowrap; }
+  .top-logo-character { height: 52px; }
+  .top-logo-text { height: 28px; }
+  .menu-toggle { display: block; }
+  /* メニューはヘッダーの下に開くパネル */
+  .top nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--navy); border-top: 1px solid rgba(243,235,221,.2); box-shadow: 0 10px 20px rgba(0,0,0,.25); font-size: 16px; }
+  .top.is-menu-open nav { display: flex; }
+  .top nav a { padding: 16px 20px; border-bottom: 1px solid rgba(243,235,221,.12); }
 }
 
 /* トタンの壁のヒーロー */
