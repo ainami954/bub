@@ -139,6 +139,9 @@ a:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
 .foot { background: var(--ink); color: var(--cream); text-align: center; padding: 40px 20px 46px; }
 .foot-logo { margin: 0; }
 /* ロゴ画像は上下に透明な余白が多いので、文字の帯だけを切り出して表示 */
+/* ロゴはページの先頭へ戻るリンク。クリックできるのはロゴの範囲だけにする */
+.foot-logo a { display: inline-block; vertical-align: top; transition: opacity .2s; }
+.foot-logo a:hover { opacity: .8; }
 .foot-logo img { display: block; margin: 0 auto; height: 28px; width: auto; max-width: 100%; aspect-ratio: 2169 / 300; object-fit: cover; }
 .foot p { margin: 8px 0 0; font-size: 13px; color: #CFC6B8; }
 .foot a { color: var(--mustard); }
